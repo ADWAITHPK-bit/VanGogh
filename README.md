@@ -22,7 +22,7 @@ No build step or server is required. The built-in brush style works offline. Opt
 | **Animate flow** | Sets the currents in motion. |
 | **Use neural style** | Applies Magenta style transfer using *The Starry Night* as the reference. |
 
-![Paintflow preview showing The Starry Night](images/paintflow-preview.png)
+![Paintflow preview showing The Starry Night](images/mountain-paintflow.png)
 
 ## How it works
 

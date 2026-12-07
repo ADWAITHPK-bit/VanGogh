@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Paintflow — The Starry Night</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="renderer.js"></script>
+  <script defer src="flow-map.js"></script>
+  <script defer src="paint.js"></script>
+  <script defer src="neural-style.js"></script>
+  <script defer src="painting-data.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="identity">
+      <span class="mark" aria-hidden="true">✳</span>
+      <div><strong>Paintflow</strong><small>Image turbulence studio</small></div>
+    </div>
+    <span class="privacy"><span></span> Processed on this device</span>
+  </header>
+
+  <main>
+    <div class="workspace">
+      <section class="preview panel" aria-labelledby="preview-title">
+        <header class="section-head">
+          <div><h1 id="preview-title">The Starry Night</h1><p id="filename">Vincent van Gogh · 1889</p></div>
+          <div class="view-switch" role="group" aria-label="Preview mode">
+            <button id="original" type="button" aria-pressed="false">Original</button>
+            <button id="effect" type="button" aria-pressed="true">Effect</button>
+          </div>
+        </header>
+        <div class="stage" id="stage">
+          <canvas id="preview" aria-label="Preview of the current image"></canvas>
+          <p class="drop-overlay" id="drop-overlay" hidden>Drop your image here</p>
+        </div>
+        <footer class="preview-foot">
+          <span id="dimensions"></span>
+          <span><i class="dot" aria-hidden="true"></i><span id="view-label">Effect preview</span></span>
+        </footer>
+      </section>
+
+      <aside class="controls panel" aria-label="Image and effect controls">
+        <section class="input-section">
+          <div class="adjustment-head">
+            <h2>Source image</h2>
+            <button id="restore" class="text-button" type="button" hidden>Use Starry Night</button>
+          </div>
+          <input id="image-input" type="file" accept="image/*,.avif,.webp,.heic,.heif" hidden>
+          <button id="choose" class="upload" type="button">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <span><strong>Choose an image</strong><small>or drop it onto the preview</small></span>
+          </button>
+        </section>
+
+        <section id="style-controls" hidden>
+          <h2>Painting style</h2>
+          <div class="slider">
+            <div><label for="stylization">Style strength</label><output for="stylization" id="stylization-value"></output></div>
+            <input id="stylization" type="range" min="0" max="100" value="85">
+            <p>Blend in painted texture and a night-sky palette</p>
+          </div>
+          <button id="neural" class="style-button" type="button" aria-pressed="false">Use neural style</button>
+          <p class="style-note" id="style-note" role="status">Optional model download. Runs on this device.</p>
+        </section>
+
+        <section class="adjustments">
+          <div class="adjustment-head"><h2>Stroke flow</h2><button id="reset" class="text-button" type="button">Reset</button></div>
+          <div class="slider">
+            <div><label for="turbulence">Turbulence</label><output for="turbulence" id="turbulence-value"></output></div>
+            <input id="turbulence" type="range" min="0" max="100" value="45">
+            <p>How far the strokes travel along the current</p>
+          </div>
+          <div class="slider">
+            <div><label for="scale">Swirl scale</label><output for="scale" id="scale-value"></output></div>
+            <input id="scale" type="range" min="0" max="100" value="56">
+            <p>Fine ripples or broad, sweeping motion</p>
+          </div>
+          <div class="slider">
+            <div><label for="brushwork">Stroke detail</label><output for="brushwork" id="brushwork-value"></output></div>
+            <input id="brushwork" type="range" min="0" max="100" value="58">
+            <p>Fine movement and texture in the source strokes</p>
+          </div>
+          <div class="slider" id="protection-controls" hidden>
+            <div><label for="protection">Detail protection</label><output for="protection" id="protection-value"></output></div>
+            <input id="protection" type="range" min="0" max="100" value="85">
+            <p>Reduce warping near strong edges</p>
+          </div>
+          <label class="animation" for="animate">
+            <span><strong>Animate flow</strong><small>Set the currents in motion</small></span>
+            <input type="checkbox" id="animate" role="switch">
+          </label>
+        </section>
+
+        <section class="export">
+          <button id="save" class="save" type="button" disabled><span aria-hidden="true">↓</span> Download PNG</button>
+          <p>Exports the current preview mode</p>
+        </section>
+      </aside>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
